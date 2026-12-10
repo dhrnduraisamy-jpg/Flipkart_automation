@@ -1,0 +1,47 @@
+image: maven:3.9.11-eclipse-temurin-21
+stages: [verify, assessment]
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+cache:
+  key:
+    files: [pom.xml]
+  paths: [.m2/repository/]
+
+offline_checks:
+  stage: verify
+  script:
+    - mvn -B -ntp verify
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths: [target/surefire-reports/]
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+
+flipkart_assessment:
+  stage: assessment
+  services:
+    - name: selenium/standalone-chrome:4.38.0
+      alias: selenium
+  before_script:
+    - |
+      for attempt in $(seq 1 30); do
+        if curl -fsS --max-time 2 http://selenium:4444/status | grep -Eq '"ready"[[:space:]]*:[[:space:]]*true'; then
+          break
+        fi
+        if [ "$attempt" = 30 ]; then
+          echo "Selenium Chrome service did not become ready"
+          exit 1
+        fi
+        sleep 2
+      done
+  script:
+    - mvn -B -ntp -Plive -Dbrowser=chrome -Dheadless=true -DremoteUrl=http://selenium:4444/ verify
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths: [target/surefire-reports/, target/screenshots/]
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
