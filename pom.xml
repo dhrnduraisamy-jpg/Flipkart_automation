@@ -9,7 +9,6 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <suite.file>src/test/resources/testng-offline.xml</suite.file>
     </properties>
     <dependencies>
         <dependency>
@@ -44,19 +43,11 @@
                 <version>3.5.4</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>${suite.file}</suiteXmlFile>
+                        <suiteXmlFile>src/test/resources/testng-live.xml</suiteXmlFile>
                     </suiteXmlFiles>
                     <failIfNoTests>true</failIfNoTests>
                 </configuration>
             </plugin>
         </plugins>
     </build>
-    <profiles>
-        <profile>
-            <id>live</id>
-            <properties>
-                <suite.file>src/test/resources/testng-live.xml</suite.file>
-            </properties>
-        </profile>
-    </profiles>
 </project>

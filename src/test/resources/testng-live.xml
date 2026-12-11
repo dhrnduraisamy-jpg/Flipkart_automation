@@ -2,7 +2,7 @@
 <suite name="Unbox Robotics - Flipkart assessment">
     <test name="Compare phones and verify the cart lifecycle">
         <classes>
-            <class name="com.unbox.qa.FlipkartAssessmentTest"/>
+            <class name="com.unbox.qa.tests.FlipkartAssessmentTest"/>
         </classes>
     </test>
 </suite>

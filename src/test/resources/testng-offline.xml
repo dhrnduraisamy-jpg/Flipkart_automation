@@ -1,8 +1,0 @@
-<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Offline framework checks">
-    <test name="Assessment expectations">
-        <classes>
-            <class name="com.unbox.qa.AssessmentDataTest"/>
-        </classes>
-    </test>
-</suite>
